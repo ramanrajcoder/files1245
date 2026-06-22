@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1F3A5F">
+<title>PDF निर्माता — ऑफ़लाइन PDF जनरेटर</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===================== हेडर ===================== -->
+<header class="app-header">
+  <div class="app-header__brand">
+    <span class="brand-mark" aria-hidden="true">
+      <span class="brand-mark__page brand-mark__page--1"></span>
+      <span class="brand-mark__page brand-mark__page--2"></span>
+      <span class="brand-mark__page brand-mark__page--3"></span>
+    </span>
+    <div class="app-header__titles">
+      <h1>PDF निर्माता</h1>
+      <p id="headerSubtitle">टेक्स्ट और इमेज से PDF बनाएं</p>
+    </div>
+  </div>
+  <button id="quickThemeToggle" class="icon-btn" type="button" aria-label="थीम बदलें" title="थीम बदलें">
+    <span id="quickThemeIcon">🌙</span>
+  </button>
+</header>
+
+<!-- ===================== नेविगेशन ===================== -->
+<nav class="tab-nav" aria-label="मुख्य नेविगेशन">
+  <button class="nav-btn is-active" data-tab="text" type="button">
+    <span class="nav-btn__icon" aria-hidden="true">📝</span>
+    <span class="nav-btn__label">टेक्स्ट</span>
+  </button>
+  <button class="nav-btn" data-tab="image" type="button">
+    <span class="nav-btn__icon" aria-hidden="true">🖼️</span>
+    <span class="nav-btn__label">इमेज</span>
+  </button>
+  <button class="nav-btn" data-tab="history" type="button">
+    <span class="nav-btn__icon" aria-hidden="true">🕘</span>
+    <span class="nav-btn__label">इतिहास</span>
+  </button>
+  <button class="nav-btn" data-tab="settings" type="button">
+    <span class="nav-btn__icon" aria-hidden="true">⚙️</span>
+    <span class="nav-btn__label">सेटिंग्स</span>
+  </button>
+</nav>
+
+<!-- ===================== मुख्य कंटेंट ===================== -->
+<main class="app-main">
+
+  <!-- ---------- सेक्शन: टेक्स्ट से PDF ---------- -->
+  <section id="tab-text" class="tab-panel is-active" aria-labelledby="text-heading">
+    <div class="panel-card">
+      <div class="panel-card__head">
+        <h2 id="text-heading">टेक्स्ट से PDF बनाएं</h2>
+        <span id="textEditBadge" class="edit-badge hidden">एडिट मोड · <button id="btnCancelTextEdit" type="button">नया दस्तावेज़ बनाएं</button></span>
+      </div>
+
+      <label class="field-label" for="textContent">अपना टेक्स्ट लिखें</label>
+      <textarea id="textContent" class="text-area" placeholder="यहाँ अपना टेक्स्ट लिखें या पेस्ट करें..." rows="12"></textarea>
+
+      <div class="meta-row">
+        <span id="textLiveStats">शब्द: ०  ·  अक्षर: ०</span>
+        <span id="autosaveStatus" class="autosave-status"></span>
+      </div>
+
+      <div class="action-row">
+        <button id="btnDownloadTextPdf" class="btn btn-primary" type="button">⬇️ PDF डाउनलोड करें</button>
+        <button id="btnSaveText" class="btn btn-secondary" type="button">💾 सहेजें</button>
+        <button id="btnPrintText" class="btn btn-secondary" type="button">🖨️ प्रिंट करें</button>
+        <button id="btnShareText" class="btn btn-secondary" type="button">📤 शेयर करें</button>
+        <button id="btnClearText" class="btn btn-ghost" type="button">साफ़ करें</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- सेक्शन: इमेज से PDF ---------- -->
+  <section id="tab-image" class="tab-panel" aria-labelledby="image-heading">
+    <div class="panel-card">
+      <div class="panel-card__head">
+        <h2 id="image-heading">इमेज से PDF बनाएं</h2>
+        <span id="imageEditBadge" class="edit-badge hidden">एडिट मोड · <button id="btnCancelImageEdit" type="button">नया दस्तावेज़ बनाएं</button></span>
+      </div>
+
+      <label class="field-label" for="imageTitle">दस्तावेज़ का शीर्षक</label>
+      <input type="text" id="imageTitle" class="text-input" placeholder="जैसे: मेरे दस्तावेज़" maxlength="120">
+
+      <label class="field-label">इमेज चुनें</label>
+      <label class="file-upload-btn" for="imageFileInput">
+        <span aria-hidden="true">📁</span> इमेज चुनें (JPG, JPEG, PNG)
+      </label>
+      <input type="file" id="imageFileInput" accept="image/png, image/jpeg, image/jpg" multiple hidden>
+      <p class="hint-text">एक से अधिक इमेज चुन सकते हैं — हर इमेज PDF के अलग पेज पर होगी।</p>
+
+      <div id="imagePreviewGrid" class="image-preview-grid"></div>
+      <p id="imageEmptyState" class="empty-state-inline">कोई इमेज चयनित नहीं है।</p>
+
+      <div class="action-row">
+        <button id="btnDownloadImagePdf" class="btn btn-primary" type="button">⬇️ PDF बनाएं और डाउनलोड करें</button>
+        <button id="btnSaveImage" class="btn btn-secondary" type="button">💾 सहेजें</button>
+        <button id="btnPrintImage" class="btn btn-secondary" type="button">🖨️ प्रिंट करें</button>
+        <button id="btnShareImage" class="btn btn-secondary" type="button">📤 शेयर करें</button>
+        <button id="btnClearImage" class="btn btn-ghost" type="button">साफ़ करें</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- सेक्शन: इतिहास ---------- -->
+  <section id="tab-history" class="tab-panel" aria-labelledby="history-heading">
+    <div class="panel-card">
+      <div class="panel-card__head">
+        <h2 id="history-heading">इतिहास</h2>
+        <button id="btnClearAllHistory" class="btn btn-danger-outline btn-sm" type="button">सभी साफ़ करें</button>
+      </div>
+
+      <input type="search" id="historySearch" class="text-input" placeholder="🔍 शीर्षक या टेक्स्ट से खोजें...">
+
+      <div id="historyList" class="history-list"></div>
+      <p id="historyEmptyState" class="empty-state-block hidden">
+        <span class="empty-state-icon" aria-hidden="true">🗂️</span>
+        कोई इतिहास उपलब्ध नहीं है। अपना पहला दस्तावेज़ बनाएं!
+      </p>
+    </div>
+  </section>
+
+  <!-- ---------- सेक्शन: सेटिंग्स ---------- -->
+  <section id="tab-settings" class="tab-panel" aria-labelledby="settings-heading">
+
+    <div class="panel-card">
+      <h2 id="settings-heading">थीम</h2>
+      <div class="theme-switch-row">
+        <span>☀️ लाइट मोड</span>
+        <label class="switch">
+          <input type="checkbox" id="themeSwitch">
+          <span class="switch__track"><span class="switch__thumb"></span></span>
+        </label>
+        <span>🌙 डार्क मोड</span>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <h2>आंकड़े</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-card__value" id="statTotalDocs">०</span>
+          <span class="stat-card__label">कुल दस्तावेज़</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card__value" id="statTotalPdfs">०</span>
+          <span class="stat-card__label">कुल PDF बने</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card__value" id="statTotalImages">०</span>
+          <span class="stat-card__label">कुल इमेज बदली गईं</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card__value" id="statTotalWords">०</span>
+          <span class="stat-card__label">कुल शब्द</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-card__value" id="statTotalChars">०</span>
+          <span class="stat-card__label">कुल अक्षर</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <h2>कीबोर्ड शॉर्टकट</h2>
+      <ul class="shortcut-list">
+        <li><kbd>Ctrl</kbd> + <kbd>S</kbd> <span>सहेजें</span></li>
+        <li><kbd>Ctrl</kbd> + <kbd>P</kbd> <span>प्रिंट करें</span></li>
+        <li><kbd>Ctrl</kbd> + <kbd>D</kbd> <span>PDF डाउनलोड करें</span></li>
+      </ul>
+    </div>
+
+    <div class="panel-card">
+      <h2>डेटा प्रबंधन</h2>
+      <p class="hint-text">यह सारा डेटा केवल आपके ब्राउज़र में सुरक्षित रहता है — कहीं भेजा नहीं जाता।</p>
+      <button id="btnResetAllData" class="btn btn-danger" type="button">सभी डेटा हमेशा के लिए हटाएं</button>
+    </div>
+
+    <p class="footer-note">PDF निर्माता — 100% ऑफ़लाइन ऐप्लिकेशन। कोई लॉगिन नहीं, कोई सर्वर नहीं।</p>
+  </section>
+
+</main>
+
+<!-- ===================== प्रिंट क्षेत्र (केवल प्रिंट के लिए) ===================== -->
+<div id="printArea" class="print-area"></div>
+
+<!-- ===================== लोडिंग ओवरले ===================== -->
+<div id="loadingOverlay" class="loading-overlay hidden">
+  <div class="spinner" aria-hidden="true"></div>
+  <p id="loadingText">लोड हो रहा है...</p>
+</div>
+
+<!-- ===================== टोस्ट कंटेनर ===================== -->
+<div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+<!-- ===================== पुष्टि मोडल ===================== -->
+<div id="confirmModal" class="modal-overlay hidden">
+  <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <h3 id="confirmModalTitle">पुष्टि करें</h3>
+    <p id="confirmModalMessage"></p>
+    <div class="modal-actions">
+      <button id="confirmModalCancel" class="btn btn-secondary" type="button">रद्द करें</button>
+      <button id="confirmModalOk" class="btn btn-danger" type="button">हाँ, जारी रखें</button>
+    </div>
+  </div>
+</div>
+
+<script src="jspdf.umd.min.js"></script>
+<script src="hindi-font.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
